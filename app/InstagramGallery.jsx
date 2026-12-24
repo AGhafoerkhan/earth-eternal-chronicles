@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-const FEED_URL = "https://raw.githubusercontent.com/AGhafoerkhan/earth-eternal-chronicles/main/public/instagram-feed.json";
+const FEED_URL = "https://instagram-live-641297417875.europe-west4.run.app/feed";
 const PROFILE_URL = "https://www.instagram.com/earth.eternal.chronicles/";
 const ACCOUNT = "earth.eternal.chronicles";
 
@@ -61,7 +61,7 @@ export default function InstagramGallery() {
       }
     };
     void load();
-    const interval = setInterval(load, 5 * 60 * 1000);
+    const interval = setInterval(load, 60 * 1000);
     return () => { disposed = true; active?.abort(); clearInterval(interval); };
   }, []);
 
