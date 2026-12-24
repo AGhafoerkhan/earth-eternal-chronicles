@@ -1,3 +1,5 @@
+import InstagramGallery from "./InstagramGallery";
+
 export default function Home() {
   return (
     <main className="shell" id="top">
@@ -17,10 +19,7 @@ export default function Home() {
           <h2 id="chronicles-title">001 — VISUAL CHRONICLES</h2>
           <span>2026 — ∞</span>
         </header>
-        <div className="canvas" aria-label="Empty photographic canvas">
-          <div className="plane" aria-hidden="true" />
-          <span>EMPTY CANVAS</span>
-        </div>
+        <InstagramGallery />
       </section>
 
       <footer>
