@@ -1,0 +1,44 @@
+name: Deploy website to Firebase
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: firebase-hosting-live
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '22'
+
+      - name: Build website
+        run: |
+          npm ci
+          npm run build
+          npm install -g firebase-tools@latest
+
+      - name: Authenticate with Google Cloud
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093
+        with:
+          workload_identity_provider: projects/641297417875/locations/global/workloadIdentityPools/github-hosting/providers/github
+          service_account: github-hosting-deploy@earth-eternal-chronicles.iam.gserviceaccount.com
+
+      - name: Deploy to Firebase
+        run: firebase deploy --only hosting --project earth-eternal-chronicles --non-interactive
